@@ -227,11 +227,8 @@ def main():
                 "video":True,
                 "audio":False
             },
-            async_processing=False
+            async_processing=True
         )
-        print(context.state)
-        print(context.state.playing)
-        print(context.state.signalling)
 
         sync_metrics_update(context)
 
