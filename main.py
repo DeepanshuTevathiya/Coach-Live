@@ -227,8 +227,11 @@ def main():
                 "video":True,
                 "audio":False
             },
-            async_processing=True
+            async_processing=False
         )
+        print(context.state)
+        print(context.state.playing)
+        print(context.state.signalling)
 
         sync_metrics_update(context)
 
