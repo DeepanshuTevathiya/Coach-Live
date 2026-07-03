@@ -222,7 +222,21 @@ def main():
             key="exercise_analysis",
             mode=WebRtcMode.SENDRECV,
             video_processor_factory=VideoProcessor,   #process video frames
-            rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
+            rtc_configuration = {
+                "iceServers": [
+                    {"urls": ["stun:stun.l.google.com:19302"]},
+                    {
+                        "urls": [
+                            "turn:global.relay.metered.ca:80",
+                            "turn:global.relay.metered.ca:80?transport=tcp",
+                            "turn:global.relay.metered.ca:443",
+                            "turn:global.relay.metered.ca:443?transport=tcp",
+                        ],
+                        "username": st.secrets["TURN_USERNAME"],
+                        "credential": st.secrets["TURN_PASSWORD"],
+                    },
+                ]
+            },
             media_stream_constraints={
                 "video":True,
                 "audio":False
